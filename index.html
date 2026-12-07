@@ -14,8 +14,10 @@
   <link rel="icon" type="image/webp" href="assets/logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
     rel="stylesheet">
@@ -345,7 +347,7 @@
 
     .hero h1 em {
       font-style: normal;
-      color: var(--gold)
+      color: #f1e348
     }
 
     .lead {
@@ -1703,7 +1705,104 @@
         font-size: 16px;
       }
     }
+
+    /* Realistic Biryani Steam Effect */
+
+    .hero .steam {
+      position: absolute;
+      top: 16%;
+      left: 42%;
+      width: 18%;
+      height: 40%;
+      z-index: 5;
+
+      background: transparent;
+      border-radius: 50%;
+      filter: blur(9px);
+      pointer-events: none;
+      opacity: 0;
+
+      animation: freshSteam 5s linear infinite;
+    }
+
+    /* Soft curved steam */
+    .hero .steam::before,
+    .hero .steam::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 45% 55% 60% 40%;
+
+      background: radial-gradient(ellipse at center,
+          rgba(255, 255, 255, 0.55) 0%,
+          rgba(255, 244, 227, 0.22) 35%,
+          transparent 72%);
+    }
+
+    .hero .steam::after {
+      transform: translate(25%, -30%) rotate(25deg);
+    }
+
+    /* Second steam layer */
+    .hero .steam.s2 {
+      left: 30%;
+      width: 22%;
+      animation-duration: 6.5s;
+      animation-delay: -3s;
+    }
+
+    /* Different timing for each bowl */
+    .hero .bowl-beef .steam {
+      animation-delay: -1.5s;
+    }
+
+    .hero .bowl-zurbian .steam {
+      animation-delay: -2.5s;
+    }
+
+    .hero .bowl-chicken .steam {
+      animation-delay: -0.5s;
+    }
+
+    .hero .bowl-anchor .steam.s2 {
+      animation-delay: -3.5s;
+    }
+
+    /* Rising steam animation */
+    @keyframes freshSteam {
+      0% {
+        transform: translate(0, 0) scale(0.4, 0.5);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.65;
+      }
+
+      45% {
+        transform: translate(-12%, -65%) scale(0.8, 1.3) rotate(-12deg);
+        opacity: 0.5;
+      }
+
+      75% {
+        transform: translate(20%, -110%) scale(1.3, 1.7) rotate(15deg);
+        opacity: 0.25;
+      }
+
+      100% {
+        transform: translate(-10%, -170%) scale(1.8, 2);
+        opacity: 0;
+      }
+    }
+
+    /* Mobile optimization */
+    @media (max-width: 1023px) {
+      .hero .steam {
+        filter: blur(5px);
+      }
+    }
   </style>
+
 </head>
 
 <body>
