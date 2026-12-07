@@ -1,0 +1,13 @@
+# Original unoptimized images
+assets/*.png
+
+# Backup files
+index.backup.html
+index.checkpoint-signature-dishes.html
+
+# Image conversion script
+convert_images.py
+
+# System files
+.DS_Store
+Thumbs.db
